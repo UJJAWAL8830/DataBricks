@@ -3,7 +3,7 @@ import type {Response} from "express"
 export function successResponse(
     res: Response,
     data: unknown,
-    statusCode : 200,
+    statusCode : number,
 ) {
     return res.status(statusCode).json({
         success : true,

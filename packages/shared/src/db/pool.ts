@@ -13,9 +13,10 @@ config({ path : envPath})
 let pool : Pool | null = null;
 
 export function getPool(): Pool{
-
+    
     if(!pool) {
         const connectionString = process.env.DATABASE_URL;
+        console.log(process.env.DATABASE_URL)
 
         if(!connectionString) throw new Error("DATABASE_URL is not set")
 
@@ -28,7 +29,7 @@ export function getPool(): Pool{
 
 export async function closePool() : Promise<void> {
     if (pool) {
-        await pool.end;
+        await pool.end();
         pool = null;
     }
 }

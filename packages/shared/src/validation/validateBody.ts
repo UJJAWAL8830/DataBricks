@@ -1,8 +1,8 @@
-import { ZodSchema } from "zod/v3";
+import type { ZodType } from "zod";
 import type { Request, Response, NextFunction } from "express";
 import { AppError } from "../error/AppError.js";
 
-export function validateBody(schema: ZodSchema) {
+export function validateBody(schema: ZodType) {
   return (req: Request, _res: Response, next: NextFunction) => {
     const result = schema.safeParse(req.body);
 

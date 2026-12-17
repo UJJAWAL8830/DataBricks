@@ -1,9 +1,4 @@
 import { Pool } from "pg";
-import {config} from "dotenv";
-import {resolve} from "node:path";
-
-const envPath = resolve(process.cwd() , ".env");
-config({ path : envPath})
 
 
 // pool is refer to the connection pool of the database which is used to maintain the connections to the database.
@@ -16,7 +11,6 @@ export function getPool(): Pool{
     
     if(!pool) {
         const connectionString = process.env.DATABASE_URL;
-        console.log(process.env.DATABASE_URL)
 
         if(!connectionString) throw new Error("DATABASE_URL is not set")
 
@@ -33,6 +27,3 @@ export async function closePool() : Promise<void> {
         pool = null;
     }
 }
-
-
-console.log(process.env.DATABASE_URL);

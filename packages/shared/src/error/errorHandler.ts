@@ -1,5 +1,6 @@
 import {Request , Response  , NextFunction } from "express";
 import {AppError} from "./AppError.js";
+import {logger} from "../logger/logger.js";
 
 export function errorHandler(
     err : unknown,
@@ -13,6 +14,8 @@ export function errorHandler(
                 message : err.message
             })
         }
+
+        logger.error(err);
 
         return res.status(500).json({
             success: false,

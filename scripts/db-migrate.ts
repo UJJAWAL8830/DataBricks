@@ -1,11 +1,6 @@
-import { config } from "dotenv";
-import { readFile, readFileSync } from "node:fs";
-import {resolve} from "node:path"
-import {closePool, getPool} from "../packages/shared/src/db/pool.js"
-
-
-config({path : resolve(process.cwd() , '.env')})
-console.log(process.env)
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { closePool, getPool } from "../packages/shared/src/db/pool.js";
 
 async function main() {
     const file = process.argv[2] ?? "sql/001_user.sql"

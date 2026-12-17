@@ -1,10 +1,4 @@
 import pino from 'pino'
-import {config} from "dotenv"
-import {resolve } from "node:path"
-
-const envPath = resolve(process.cwd() , ".env");
-config({ path : envPath})
-
 
 
 // this is the pino base wrapper setting the level according to the severity need.
@@ -18,7 +12,7 @@ config({ path : envPath})
 // trace	10	Super noisy, step-by-step execution details.	"Entering calculateTax() with input: 500"
 
 export const logger = pino({
-    level : process.env.LOG_LEVLE || "info" ,
+    level : process.env.LOG_LEVEL || "info" ,
 
 })
 
